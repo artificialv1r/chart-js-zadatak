@@ -1,0 +1,17 @@
+.grafovi{
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 30px;
+    >div{
+        background-color: #f7f7f7;
+        width: 40%;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        p{
+            font-weight: bold;
+        }
+    }
+}

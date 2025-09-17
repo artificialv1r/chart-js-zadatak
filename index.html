@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <title>Chart.js Zadatak</title>
+  </head>
+  <body>
+    <section class="grafovi">
+      <div class="invest">
+        <p>Investment Distribution</p>
+        <canvas id="investment"></canvas>
+      </div>
+      <div>
+        <p>Sector Allocation</p>
+        <canvas id="allocation"></canvas>
+      </div>
+      <div>
+        <p>Portfolio Growth ($)</p>
+        <canvas id="portfolio"></canvas>
+      </div>
+      <div>
+        <p>Monthly Expenses ($)</p>
+        <canvas id="expenses"></canvas>
+      </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      const inv = document.getElementById("investment");
+
+      new Chart(inv, {
+        type: "polarArea",
+        data: {
+          labels: ["Crown", "Delfin", "Plaza", "Oak"],
+          datasets: [
+            {
+              labels: ["Stocks", "Bonds", "ETFs", "Crypto"],
+              data: [5000, 2000, 3000, 1000],
+              backgroundColor: [
+                "rgb(75, 146, 227)",
+                "rgb(124, 142, 148)",
+                "rgb(196, 196, 196)",
+                "rgb(140, 112, 72)",
+              ],
+              borderColor: [
+                "rgb(255, 255, 255)",
+                "rgb(255, 255, 255)",
+                "rgb(255, 255, 255)",
+                "rgb(255, 255, 255)",
+              ],
+              borderWidth: 2,
+            },
+          ],
+        },
+      });
+
+      const alloc = document.getElementById("allocation");
+
+      new Chart(alloc, {
+        type: "pie",
+        data: {
+          labels: ["Tech", "Healthcare", "Energy", "Finance"],
+          datasets: [
+            {
+              labels: ["Tech", "Healthcare", "Energy", "Finance"],
+              data: [40, 25, 15, 20],
+              backgroundColor: [
+                "rgb(162, 186, 189)",
+                "rgb(179, 173, 127)",
+                "rgb(135, 143, 153)",
+                "rgb(107, 66, 39)",
+              ],
+              borderColor: [
+                "rgb(255, 255, 255)",
+                "rgb(255, 255, 255)",
+                "rgb(255, 255, 255)",
+                "rgb(255, 255, 255)",
+              ],
+              borderWidth: 2,
+            },
+          ],
+        },
+      });
+
+      const port = document.getElementById("portfolio");
+
+      new Chart(port, {
+        type: "line",
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+          datasets: [
+            {
+              label: "Portfolio Growth ($)",
+              labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              data: [10000, 12000, 14000, 13000, 15000, 17000],
+              fill: true,
+              backgroundColor: "rgba(213, 214, 219,0.6)",
+              borderColor: "rgb(112, 115, 135)",
+              pointBackgroundColor: "rgb(112, 115, 135)",
+              pointStyle: "circle",
+              borderWidth: 4,
+              radius: 4,
+            },
+          ],
+        },
+      });
+
+      const exp = document.getElementById("expenses");
+
+      new Chart(exp, {
+        type: "bar",
+        data: {
+          labels: ["January", "February", "March", "April", "May", "June"],
+          datasets: [
+            {
+              label: "Monthly Expenses ($)",
+              labels: ["January", "February", "March", "April", "May", "June"],
+              data: [500, 600, 700, 800, 900, 1000],
+              fill: true,
+              backgroundColor: "rgb(255, 110, 97)",
+            },
+          ],
+        },
+        options: {
+          scales: {
+            x: {
+              title: {
+                display: true,
+                text: "Months",
+              },
+            },
+            y: {
+              title: {
+                display: true,
+                text: "Expenses ($)",
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
